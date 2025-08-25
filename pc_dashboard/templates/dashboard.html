@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thread Network Monitor</title>
+    <!-- External libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/socket.io/4.3.0/socket.io.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.4/d3.min.js"></script>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🌐 Thread Network Monitor</h1>
+            <div class="status-bar">
+                <div class="status-item">
+                    <div class="status-label">Estado</div>
+                    <div class="status-value" id="connection-status">🔴</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Dispositivos</div>
+                    <div class="status-value" id="device-count">0</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Última actualización</div>
+                    <div class="status-value" id="last-update">--:--:--</div>
+                </div>
+                <div class="status-item">
+                    <div class="status-label">Registros CSV</div>
+                    <div class="status-value" id="csv-records">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <div class="network-info">
+                <h3>📊 Información de Red</h3>
+                <div class="network-details">
+                    <div>
+                        <strong>Red:</strong><br>
+                        <span id="net-name">N/A</span>
+                    </div>
+                    <div>
+                        <strong>Canal:</strong><br>
+                        <span id="net-channel">N/A</span>
+                    </div>
+                    <div>
+                        <strong>PAN ID:</strong><br>
+                        <span id="net-panid">N/A</span>
+                    </div>
+                </div>
+            </div>
+
+            <h3>📱 Dispositivos Conectados</h3>
+            <div id="device-list" class="device-list">
+                <!-- Dispositivos se cargan dinámicamente -->
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <h3>🔗 Topología de Red Thread</h3>
+            <svg id="network-graph" width="600" height="400"></svg>
+        </div>
+    </div>
+
+    <!-- External JavaScript -->
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
